@@ -16,7 +16,7 @@ While `npm run dev` is running, press **L** on the page to outline and name ever
       sections/     parts of the page, built from the components
       hooks/        useTheme
       dev/          component labels, development only
-      data/         text, jobs, skills, tools and projects
+      data/         text, jobs, skills and projects
       styles/       global styles, colours and fonts
       types.ts      shared types
       App.tsx       the page layout

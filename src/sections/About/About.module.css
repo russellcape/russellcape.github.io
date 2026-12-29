@@ -1,8 +1,15 @@
 .text {
   display: grid;
   gap: 1rem;
-  max-width: 66ch;
   padding: 1.5rem;
   font-size: 1.125rem;
   line-height: 1.625;
+}
+
+/* One paragraph per column, in line with the three skill cards below. */
+@media (min-width: 1024px) {
+  .text {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
 }

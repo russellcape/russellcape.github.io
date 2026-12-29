@@ -1,3 +1,4 @@
+import { Blocks, CodeXml, Container, PanelsTopLeft, Server, TestTube } from 'lucide-react';
 import type { SiteContent } from '../types';
 
 export const site: SiteContent = {
@@ -39,10 +40,37 @@ export const site: SiteContent = {
     },
   ],
   skills: [
-    { name: 'Python', tools: ['Django', 'Django REST Framework'] },
-    { name: 'TypeScript and JavaScript', tools: ['React', 'Next.js', 'Node.js'] },
-    { name: 'Data and deployment', tools: ['SQL', 'PostgreSQL', 'Mixpanel', 'Docker', 'AWS'] },
-    { name: 'C#', tools: ['.NET'], note: 'Learning on the job' },
+    {
+      name: 'Languages',
+      icon: CodeXml,
+      tools: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Ruby', 'C++'],
+      note: 'Learning C# and .NET on the job',
+    },
+    {
+      name: 'Front end',
+      icon: PanelsTopLeft,
+      tools: ['React', 'Next.js', 'HTML', 'CSS', 'Sass', 'styled-components', 'Bootstrap', 'Vite'],
+    },
+    {
+      name: 'Back end',
+      icon: Server,
+      tools: ['Django', 'Django REST Framework', 'Node.js', 'Express', 'Ruby on Rails', 'REST APIs', 'PostgreSQL'],
+    },
+    {
+      name: 'Deployment',
+      icon: Container,
+      tools: ['AWS', 'Docker', 'Docker Swarm', 'Kubernetes', 'GitHub Actions', 'Azure DevOps', 'Travis CI'],
+    },
+    {
+      name: 'Testing and workflow',
+      icon: TestTube,
+      tools: ['Jest', 'Cypress', 'Storybook', 'JMeter', 'Git', 'GitHub', 'GitLab', 'Jira'],
+    },
+    {
+      name: 'Other tools',
+      icon: Blocks,
+      tools: ['Mixpanel', 'Mux', 'Typeform', 'Arduino'],
+    },
   ],
   education: [
     { name: 'Lighthouse Labs', detail: 'Web development bootcamp, 2019 to 2020' },

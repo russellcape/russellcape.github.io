@@ -6,7 +6,6 @@ import { Contact } from './sections/Contact/Contact';
 import { Header } from './sections/Header/Header';
 import { Hero } from './sections/Hero/Hero';
 import { Projects } from './sections/Projects/Projects';
-import { Tools } from './sections/Tools/Tools';
 
 export function App() {
   // React renders after the browser looks for the #section in the URL, so scroll to it here.
@@ -25,15 +24,12 @@ export function App() {
           <Projects />
         </Band>
         <Band tone="tint">
-          <Columns>
-            <About />
-            <Section id="skills" title="Skills">
-              <SkillGrid skills={site.skills} />
-            </Section>
-          </Columns>
+          <About />
         </Band>
         <Band tone="tint" flushTop>
-          <Tools />
+          <Section id="skills" title="Skills">
+            <SkillGrid skills={site.skills} />
+          </Section>
         </Band>
         <Band>
           <Section id="experience" title="Experience">

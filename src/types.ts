@@ -8,8 +8,10 @@ export interface Detail {
 /** The colours of the LEDs on the Arduino memory game. */
 export type Led = 'blue' | 'red' | 'green' | 'yellow';
 
+/** A group of related skills. */
 export interface Skill {
   name: string;
+  icon: LucideIcon;
   tools: string[];
   /** Shown as a highlighted badge. */
   note?: string;
@@ -38,11 +40,6 @@ export interface Project {
   preview: ProjectPreview;
   repo?: string;
   demo?: string;
-}
-
-export interface Tool {
-  name: string;
-  icon: LucideIcon;
 }
 
 export interface SiteContent {
