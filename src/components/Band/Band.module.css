@@ -1,0 +1,43 @@
+.plain {
+  background: var(--paper);
+}
+
+.tint {
+  background: var(--tint);
+}
+
+.blue {
+  --focus: var(--yellow);
+  background: var(--blue);
+  color: white;
+}
+
+.inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.spaced {
+  padding-block: 4rem;
+}
+
+.flushTop {
+  padding-top: 0;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .spaced {
+    padding-block: 6rem;
+  }
+
+  .flushTop {
+    padding-top: 0;
+  }
+}

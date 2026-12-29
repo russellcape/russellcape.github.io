@@ -1,0 +1,21 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.75rem;
+  border-radius: var(--pill);
+  color: var(--navy);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary,
+.secondary:hover {
+  background: var(--yellow);
+}
+
+.secondary,
+.primary:hover {
+  background: white;
+}

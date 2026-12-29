@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Russell Cape | Software developer in Montreal</title>
+    <meta name="description" content="Russell Cape is a software developer in Montreal working with Python, Django, TypeScript and React." />
+    <meta property="og:title" content="Russell Cape | Software developer in Montreal" />
+    <meta property="og:description" content="Russell Cape is a software developer in Montreal working with Python, Django, TypeScript and React." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Runs before the first paint so the page never flashes the wrong theme.
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved ?? (dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This site needs JavaScript. You can also find me at github.com/russellcape.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

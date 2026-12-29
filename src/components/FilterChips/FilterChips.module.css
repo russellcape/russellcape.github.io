@@ -1,0 +1,22 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--pill);
+  background: var(--tint);
+  font-weight: 500;
+}
+
+.chip:hover {
+  color: var(--accent);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--navy);
+}

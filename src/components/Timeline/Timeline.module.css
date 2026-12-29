@@ -1,0 +1,53 @@
+.job {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.dates {
+  color: var(--muted);
+}
+
+.company {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.role {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+}
+
+.detail {
+  max-width: 60ch;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  line-height: 1.625;
+}
+
+.highlights {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 60ch;
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  line-height: 1.625;
+  list-style: disc;
+}
+
+.highlights li::marker {
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .job {
+    grid-template-columns: 17rem 1fr;
+  }
+
+  .dates {
+    padding-top: 0.25rem;
+  }
+}

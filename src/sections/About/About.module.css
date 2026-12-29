@@ -1,0 +1,7 @@
+.text {
+  display: grid;
+  gap: 1rem;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}

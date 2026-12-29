@@ -1,0 +1,108 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+/* Blue and yellow come from the buttons on the Arduino memory game. */
+:root {
+  color-scheme: light;
+  --blue: #1d46d8;
+  --yellow: #ffcd1f;
+  --navy: #141b33;
+
+  --paper: #ffffff;
+  --ink: #141b33;
+  --muted: #4c5672;
+  --line: #cfd6e8;
+  --tint: #e9eefc;
+  --accent: #1d46d8;
+  --focus: var(--accent);
+
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --radius: 1rem;
+  --pill: 999px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0e1427;
+  --ink: #e9edfa;
+  --muted: #a7b1cd;
+  --line: #2d3856;
+  --tint: #18213c;
+  --accent: #a3b8ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: white;
+  color: var(--navy);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

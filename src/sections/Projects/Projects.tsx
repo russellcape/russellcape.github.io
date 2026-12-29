@@ -1,0 +1,30 @@
+import { useState } from 'react';
+import { FilterChips, ProjectCard, Section } from '../../components';
+import { projects } from '../../data/projects';
+import styles from './Projects.module.css';
+
+const ALL = 'All';
+const languages = [ALL, ...new Set(projects.map((project) => project.language))];
+
+export function Projects() {
+  const [language, setLanguage] = useState(ALL);
+  const visible = projects.filter((project) => language === ALL || project.language === language);
+
+  return (
+    <Section id="projects" title="Projects">
+      <FilterChips
+        label="Filter projects by language"
+        options={languages}
+        selected={language}
+        onSelect={setLanguage}
+      />
+      <ul className={styles.grid}>
+        {visible.map((project) => (
+          <li key={project.id}>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
