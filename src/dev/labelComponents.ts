@@ -9,7 +9,7 @@ interface Fiber {
   sibling: Fiber | null;
 }
 
-const SECTIONS = ['Header', 'Hero', 'Projects', 'About', 'Contact'];
+const SECTIONS = ['Header', 'Hero', 'Projects', 'About', 'Tools', 'Contact'];
 const SECTION_COLOR = '#b3005e';
 const COMPONENT_COLOR = '#0a6b3d';
 

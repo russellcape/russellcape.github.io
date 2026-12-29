@@ -1,8 +1,18 @@
+import type { LucideIcon } from 'lucide-react';
+
 export interface Detail {
   name: string;
   detail: string;
-  /** Shows the detail as a highlighted badge. */
-  highlight?: boolean;
+}
+
+/** The colours of the LEDs on the Arduino memory game. */
+export type Led = 'blue' | 'red' | 'green' | 'yellow';
+
+export interface Skill {
+  name: string;
+  tools: string[];
+  /** Shown as a highlighted badge. */
+  note?: string;
 }
 
 export interface Job {
@@ -30,13 +40,18 @@ export interface Project {
   demo?: string;
 }
 
+export interface Tool {
+  name: string;
+  icon: LucideIcon;
+}
+
 export interface SiteContent {
   name: string;
   headline: string;
   intro: string;
   about: string[];
   experience: Job[];
-  skills: Detail[];
+  skills: Skill[];
   education: Detail[];
   certifications: Detail[];
   contactText: string;

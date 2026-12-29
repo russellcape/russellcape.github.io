@@ -12,7 +12,7 @@ export function Section({ id, title, children }: SectionProps) {
   const titleId = `${id}-title`;
 
   return (
-    <section id={id} aria-labelledby={titleId}>
+    <section id={id} className={styles.section} aria-labelledby={titleId}>
       <h2 id={titleId} className={styles.title}>{title}</h2>
       {children}
     </section>

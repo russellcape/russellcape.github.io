@@ -1,6 +1,7 @@
 .list {
   display: grid;
   gap: 1.25rem;
+  padding: 1.5rem;
 }
 
 .name {

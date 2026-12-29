@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FilterChips, ProjectCard, Section } from '../../components';
+import { Card, FilterChips, ProjectCard, Section } from '../../components';
 import { projects } from '../../data/projects';
 import styles from './Projects.module.css';
 
@@ -20,9 +20,9 @@ export function Projects() {
       />
       <ul className={styles.grid}>
         {visible.map((project) => (
-          <li key={project.id}>
+          <Card as="li" key={project.id}>
             <ProjectCard project={project} />
-          </li>
+          </Card>
         ))}
       </ul>
     </Section>

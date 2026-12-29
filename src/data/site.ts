@@ -39,10 +39,10 @@ export const site: SiteContent = {
     },
   ],
   skills: [
-    { name: 'Python', detail: 'Django and Django REST Framework' },
-    { name: 'TypeScript and JavaScript', detail: 'React, Next.js and Node.js' },
-    { name: 'Data and deployment', detail: 'SQL, PostgreSQL, Mixpanel, Docker and AWS' },
-    { name: 'C#', detail: 'Learning on the job', highlight: true },
+    { name: 'Python', tools: ['Django', 'Django REST Framework'] },
+    { name: 'TypeScript and JavaScript', tools: ['React', 'Next.js', 'Node.js'] },
+    { name: 'Data and deployment', tools: ['SQL', 'PostgreSQL', 'Mixpanel', 'Docker', 'AWS'] },
+    { name: 'C#', tools: ['.NET'], note: 'Learning on the job' },
   ],
   education: [
     { name: 'Lighthouse Labs', detail: 'Web development bootcamp, 2019 to 2020' },

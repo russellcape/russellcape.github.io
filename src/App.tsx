@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
-import { Band, Columns, DetailList, Section, Timeline } from './components';
+import { Band, Columns, DetailList, Section, SkillGrid, Timeline } from './components';
 import { site } from './data/site';
 import { About } from './sections/About/About';
 import { Contact } from './sections/Contact/Contact';
 import { Header } from './sections/Header/Header';
 import { Hero } from './sections/Hero/Hero';
 import { Projects } from './sections/Projects/Projects';
+import { Tools } from './sections/Tools/Tools';
 
 export function App() {
   // React renders after the browser looks for the #section in the URL, so scroll to it here.
@@ -27,9 +28,12 @@ export function App() {
           <Columns>
             <About />
             <Section id="skills" title="Skills">
-              <DetailList items={site.skills} />
+              <SkillGrid skills={site.skills} />
             </Section>
           </Columns>
+        </Band>
+        <Band tone="tint" flushTop>
+          <Tools />
         </Band>
         <Band>
           <Section id="experience" title="Experience">

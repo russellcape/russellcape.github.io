@@ -16,6 +16,13 @@
   --accent: #1d46d8;
   --focus: var(--accent);
 
+  --panel: #ffffff;
+  --led-blue: #1d46d8;
+  --led-red: #d92d3f;
+  --led-green: #0f9d58;
+  --led-yellow: #ffcd1f;
+  --glow-strength: 18%;
+
   --font-body: 'Figtree Variable', system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --radius: 1rem;
@@ -30,6 +37,12 @@
   --line: #2d3856;
   --tint: #18213c;
   --accent: #a3b8ff;
+
+  --panel: #121a31;
+  --led-blue: #5b96ff;
+  --led-red: #ff5a6a;
+  --led-green: #2ee08a;
+  --glow-strength: 30%;
 }
 
 *,

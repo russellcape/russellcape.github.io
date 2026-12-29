@@ -1,8 +1,12 @@
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
 .job {
   display: grid;
   gap: 0.25rem 2rem;
-  padding-block: 1.75rem;
-  border-top: 1px solid var(--line);
+  padding: 1.5rem;
 }
 
 .dates {
@@ -44,7 +48,8 @@
 
 @media (min-width: 768px) {
   .job {
-    grid-template-columns: 17rem 1fr;
+    grid-template-columns: 15rem 1fr;
+    padding: 2rem;
   }
 
   .dates {

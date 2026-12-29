@@ -1,0 +1,15 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0.125rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--led-blue) 45%, transparent);
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--led-blue) 10%, transparent);
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
