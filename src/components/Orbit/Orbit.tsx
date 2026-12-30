@@ -12,16 +12,18 @@ interface OrbitProps {
 function Ring({ icons, className }: { icons: TechIcon[]; className: string }) {
   return (
     <div className={`${styles.ring} ${className}`}>
-      {icons.map(({ name, color, path }, i) => (
+      {icons.map(({ name, shapes }, i) => (
         <div
           key={name}
           className={styles.slot}
           style={{ '--angle': `${(360 / icons.length) * i}deg` } as CSSProperties}
         >
           <div className={styles.upright}>
-            <span className={styles.icon} style={{ color: `light-dark(${color.light}, ${color.dark})` }}>
+            <span className={styles.icon}>
               <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d={path} />
+                {shapes.map(({ color, path }) => (
+                  <path key={path} d={path} style={{ fill: color }} />
+                ))}
               </svg>
             </span>
           </div>
