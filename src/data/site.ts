@@ -91,7 +91,7 @@ export const site: SiteContent = {
     {
       name: 'Other tools',
       icon: Blocks,
-      tools: ['Mixpanel', 'Mux', 'Typeform', 'Arduino'],
+      tools: ['Mixpanel', 'Mux', 'Typeform', 'Arduino', 'Stripe'],
     },
   ],
   education: [
