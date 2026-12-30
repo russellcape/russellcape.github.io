@@ -5,6 +5,8 @@ export { Card } from './Card/Card';
 export { Columns } from './Columns/Columns';
 export { DetailList } from './DetailList/DetailList';
 export { FilterChips } from './FilterChips/FilterChips';
+export { Orbit } from './Orbit/Orbit';
+export { ParticleField } from './ParticleField/ParticleField';
 export { ProjectCard } from './ProjectCard/ProjectCard';
 export { Section } from './Section/Section';
 export { SkillGrid } from './SkillGrid/SkillGrid';

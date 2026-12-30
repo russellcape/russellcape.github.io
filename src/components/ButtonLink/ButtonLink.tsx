@@ -3,7 +3,7 @@ import styles from './ButtonLink.module.css';
 
 interface ButtonLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'className'> {
   href: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'outline';
 }
 
 /** A link that looks like a button. */

@@ -1,0 +1,109 @@
+/* How far a ring has turned. Registered as an angle so it can be animated. */
+@property --spin {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.orbit {
+  --icon-size: 2.5rem;
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+/* The glow behind the picture. */
+.orbit::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(91 150 255 / 32%), transparent);
+  content: '';
+}
+
+.centre {
+  position: absolute;
+  inset: 27%;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 3rem rgb(91 150 255 / 45%);
+}
+
+.centre img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ring {
+  position: absolute;
+  border: 1px solid rgb(163 184 255 / 22%);
+  border-radius: 50%;
+  rotate: var(--spin);
+}
+
+.inner {
+  --direction: reverse;
+  --duration: 50s;
+  inset: 18.5%;
+}
+
+.outer {
+  --direction: normal;
+  --duration: 80s;
+  inset: 6.5%;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  rotate: var(--angle);
+}
+
+/*
+ * Sits on the ring at the top of its slot. It undoes the slot's angle and the ring's
+ * turn, both read from the same values, so the logo is always the right way up.
+ */
+.upright {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: calc(-1 * (var(--angle) + var(--spin)));
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.icon svg {
+  width: 55%;
+  height: 55%;
+}
+
+@media (min-width: 640px) {
+  .orbit {
+    --icon-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation: orbit var(--duration) linear infinite var(--direction);
+  }
+}
+
+@keyframes orbit {
+  to {
+    --spin: 1turn;
+  }
+}

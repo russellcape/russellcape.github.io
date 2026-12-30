@@ -1,8 +1,8 @@
 import {
   Blocks,
   BookOpen,
-  Briefcase,
   CodeXml,
+  Compass,
   Container,
   Languages,
   MapPin,
@@ -15,9 +15,11 @@ import type { SiteContent } from '../types';
 
 export const site: SiteContent = {
   name: 'Russell Cape',
-  headline: 'Hey, I’m Russell. I build web apps with Django and React.',
+  headline: { lines: ['Hi, I’m Russell.', 'Full-Stack Developer'], highlight: 'with a Product Mindset.' },
+  tagline: '6+ years in web development',
+  subheading: 'Transforming complex problems into elegant solutions.',
   intro:
-    'I’m a software developer in Montreal. I mostly write Python and TypeScript, and I’m learning C# on the job.',
+    'I’m a Montreal-based software developer combining thoughtful engineering with a product-driven approach to build intuitive, scalable, and maintainable applications that deliver real value.',
   about: [
     "I'm a full-stack developer with an interest in software engineering, product development and business. I enjoy working across the stack, understanding the bigger picture behind the software I build and the problems it solves for the people using it.",
     "At Fleetlane, now part of TSD Mobility Solutions, I've worked on new features, integrations and internal tools, collaborating with customer support and sales to better understand the needs of our users. One of my favourite projects has been our analytics dashboard, where I developed interactive charts and date range controls and wrote the underlying SQL queries for fleet utilization, revenue and rental agreement metrics. I also enjoy building internal tools and seeing firsthand how they improve the day-to-day work of my colleagues.",
@@ -25,7 +27,7 @@ export const site: SiteContent = {
   ],
   facts: [
     { label: 'Based in', value: 'Montreal, Canada', icon: MapPin },
-    { label: 'Experience', value: '6+ years in web development', icon: Briefcase },
+    { label: 'Professional interests', value: 'Software engineering and product strategy', icon: Compass },
     { label: 'Speaks', value: 'English and French', icon: Languages },
     { label: 'Learning', value: 'C# and .NET', icon: BookOpen },
     { label: 'Off the clock', value: 'Rescue diver, sailor, skier and rock climber', icon: Waves },

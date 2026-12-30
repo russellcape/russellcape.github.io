@@ -24,6 +24,14 @@ export interface Fact {
   icon: LucideIcon;
 }
 
+/** A brand logo that orbits the photo in the hero. */
+export interface TechIcon {
+  name: string;
+  color: string;
+  /** SVG path data on a 24 by 24 grid. */
+  path: string;
+}
+
 export interface Job {
   company: string;
   role: string;
@@ -51,7 +59,12 @@ export interface Project {
 
 export interface SiteContent {
   name: string;
-  headline: string;
+  /** Each line starts on its own row. The highlight comes last, in colour. */
+  headline: { lines: string[]; highlight: string };
+  /** Short line above the headline. */
+  tagline: string;
+  /** Short line below the headline. */
+  subheading: string;
   intro: string;
   about: string[];
   facts: Fact[];

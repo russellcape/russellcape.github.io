@@ -12,6 +12,21 @@
   color: white;
 }
 
+/* Always dark, so it sets its own text colours instead of following the theme. */
+.night {
+  --focus: var(--yellow);
+  --muted: #a7b1cd;
+  --accent: #a3b8ff;
+  --line: #2d3856;
+  --panel: #121a31;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--night);
+  color: white;
+}
+
 .inner {
   max-width: 72rem;
   margin-inline: auto;

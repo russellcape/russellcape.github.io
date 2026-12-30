@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 3rem;
-  padding-inline: 1.75rem;
+  padding-inline: 1.5rem;
   border-radius: var(--pill);
   color: var(--navy);
   font-size: 1.125rem;
@@ -18,4 +18,20 @@
 .secondary,
 .primary:hover {
   background: white;
+}
+
+.outline {
+  border: 1px solid currentColor;
+  color: inherit;
+}
+
+.outline:hover {
+  background: white;
+  color: var(--navy);
+}
+
+@media (min-width: 640px) {
+  .button {
+    padding-inline: 1.75rem;
+  }
 }

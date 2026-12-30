@@ -4,6 +4,9 @@ import styles from './ParticleField.module.css';
 const COLORS = ['#5b96ff', '#5b96ff', '#5b96ff', '#ff5a6a', '#2ee08a', '#ffcd1f'];
 const AREA_PER_PARTICLE = 20_000;
 const MAX_PARTICLES = 80;
+const LINK_DISTANCE = 130;
+const LINK_COLOR = '#5b96ff';
+const LINK_ALPHA = 0.28;
 
 interface Particle {
   x: number;
@@ -30,7 +33,10 @@ function createParticles(width: number, height: number): Particle[] {
   }));
 }
 
-/** Slow points of light behind the page. They stay still for people who prefer less motion. */
+/**
+ * Slow points of light, joined by faint lines when they drift close together.
+ * Fills the nearest positioned ancestor, and stays still for people who prefer less motion.
+ */
 export function ParticleField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -47,6 +53,20 @@ export function ParticleField() {
 
     function draw() {
       context!.clearRect(0, 0, width, height);
+
+      context!.strokeStyle = LINK_COLOR;
+      particles.forEach((a, i) => {
+        for (const b of particles.slice(i + 1)) {
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance > LINK_DISTANCE) continue;
+          context!.globalAlpha = LINK_ALPHA * (1 - distance / LINK_DISTANCE);
+          context!.beginPath();
+          context!.moveTo(a.x, a.y);
+          context!.lineTo(b.x, b.y);
+          context!.stroke();
+        }
+      });
+
       for (const { x, y, radius, alpha, color } of particles) {
         context!.fillStyle = color;
         // A faint wide dot under a bright small one reads as a glow, and is cheaper than a blur.
@@ -69,24 +89,32 @@ export function ParticleField() {
     }
 
     function resize() {
-      const widthChanged = window.innerWidth !== width;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const widthChanged = canvas!.clientWidth !== width;
+      width = canvas!.clientWidth;
+      height = canvas!.clientHeight;
       const scale = Math.min(window.devicePixelRatio, 2);
       canvas!.width = width * scale;
       canvas!.height = height * scale;
       context!.setTransform(scale, 0, 0, scale, 0, 0);
-      // Phones change height as their toolbars hide, so only start over when the width changes.
+      // Small height changes keep the same particles; only a new width starts over.
       if (widthChanged) particles = createParticles(width, height);
       draw();
     }
 
     resize();
-    window.addEventListener('resize', resize);
-    if (!reducedMotion) frame = requestAnimationFrame(animate);
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+
+    // Only animate while the field is on screen.
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(animate);
+    });
+    if (!reducedMotion) visibilityObserver.observe(canvas);
 
     return () => {
-      window.removeEventListener('resize', resize);
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
       cancelAnimationFrame(frame);
     };
   }, []);

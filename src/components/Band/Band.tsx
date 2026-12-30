@@ -4,7 +4,7 @@ import styles from './Band.module.css';
 interface BandProps {
   children: ReactNode;
   as?: 'div' | 'header' | 'footer';
-  tone?: 'plain' | 'tint' | 'blue';
+  tone?: 'plain' | 'tint' | 'blue' | 'night';
   /** 'none' lets the content set its own vertical spacing. */
   spacing?: 'normal' | 'none';
   /** Removes the top space when following a band of the same tone. */

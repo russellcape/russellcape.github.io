@@ -1,34 +1,79 @@
 .hero {
   display: grid;
   align-items: center;
-  gap: 2.5rem;
-  padding-block: 2.5rem 3.5rem;
+  gap: 3rem;
+  padding-block: 3rem 3.5rem;
+}
+
+/* Lets the columns shrink below the width of their content on small phones. */
+.hero > * {
+  min-width: 0;
+}
+
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--panel);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.tagline::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #2ee08a;
+  box-shadow: 0 0 0.5rem #2ee08a;
+  content: '';
 }
 
 .headline {
-  font-size: 3rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.875rem;
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
-.intro {
-  max-width: 42ch;
-  margin-block: 1.5rem 2rem;
+.line {
+  display: block;
+}
+
+/* Only as wide as its text, so the gradient spans the words. */
+.highlight {
+  width: fit-content;
+  background: linear-gradient(90deg, #5b96ff, #6fd6ff, #a3b8ff, #5b96ff) 0 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+.subheading {
+  color: var(--accent);
   font-size: 1.25rem;
+}
+
+.intro {
+  max-width: 52ch;
+  margin-block: 1rem 2rem;
+  color: var(--muted);
+  font-size: 1.125rem;
   line-height: 1.625;
 }
 
-.photo {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  object-fit: cover;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .headline {
-    font-size: 3.75rem;
+    font-size: 3.25rem;
   }
 }
 
@@ -36,12 +81,33 @@
   .hero {
     grid-template-columns: 1.15fr 1fr;
     gap: 3.5rem;
-    padding-block: 3.5rem 6rem;
+    padding-block: 4rem 5rem;
+  }
+
+  .headline {
+    font-size: 2.625rem;
   }
 }
 
 @media (min-width: 1280px) {
   .headline {
-    font-size: 4.5rem;
+    font-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .highlight {
+    animation: shimmer 12s linear infinite;
+  }
+}
+
+/* The gradient starts and ends on the same blue, so the loop has no visible seam. */
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: 0 0;
   }
 }

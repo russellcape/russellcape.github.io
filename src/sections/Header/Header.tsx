@@ -10,7 +10,7 @@ const links = [
 
 export function Header() {
   return (
-    <Band as="header" tone="blue" spacing="none">
+    <Band as="header" tone="night" spacing="none">
       <div className={styles.bar}>
         <span className={styles.name}>{site.name}</span>
         <div className={styles.controls}>
