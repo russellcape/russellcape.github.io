@@ -16,7 +16,9 @@ export function Contact() {
                 <a href={href} className={styles.link}>
                   {logo ? (
                     <svg className={styles.icon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d={logo} />
+                      {logo.map(({ color, path }) => (
+                        <path key={path} d={path} style={{ fill: color }} />
+                      ))}
                     </svg>
                   ) : (
                     <Mail className={styles.icon} aria-hidden="true" />

@@ -24,11 +24,16 @@ export interface Fact {
   icon: LucideIcon;
 }
 
+/** One colour of a logo, as SVG path data on a 24 by 24 grid. */
+export interface LogoShape {
+  color: string;
+  path: string;
+}
+
 /** A brand logo that orbits the photo in the hero. */
 export interface TechIcon {
   name: string;
-  /** One for each colour in the logo, as SVG path data on a 24 by 24 grid. */
-  shapes: { color: string; path: string }[];
+  shapes: LogoShape[];
 }
 
 export interface Job {
@@ -60,8 +65,8 @@ export interface ContactLink {
   label: string;
   value: string;
   href: string;
-  /** SVG path data on a 24 by 24 grid. Links without a logo show an envelope. */
-  logo?: string;
+  /** Links without a logo show an envelope. */
+  logo?: LogoShape[];
 }
 
 export interface SiteContent {
