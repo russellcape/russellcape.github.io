@@ -1,9 +1,59 @@
+/* Taller than the switch itself, so it's easy to tap. */
 .toggle {
+  display: flex;
+  align-items: center;
   min-height: 2.75rem;
-  padding: 0 0.25rem;
+  padding: 0;
+  border-radius: var(--pill);
   background: none;
 }
 
-.toggle:hover {
+.track {
+  --size: 1.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, var(--size));
+  place-items: center;
+  height: calc(var(--size) + 6px);
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--panel);
+}
+
+/* The highlight behind the icon of the current theme. */
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.toggle[aria-checked='true'] .thumb {
+  translate: 100%;
+}
+
+.icon {
+  position: relative;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  color: var(--muted);
+}
+
+.toggle:hover .icon {
+  color: var(--ink);
+}
+
+.toggle[aria-checked='false'] .icon:first-of-type,
+.toggle[aria-checked='true'] .icon:last-of-type {
   color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thumb {
+    transition: translate 200ms ease-out;
+  }
 }
