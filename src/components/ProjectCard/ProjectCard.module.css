@@ -32,13 +32,16 @@
 
 .phone {
   padding: 2rem 1.5rem 0;
-  background: var(--yellow);
+  background: var(--tint);
 }
 
 .phone img {
   width: 13rem;
   margin-inline: auto;
+  border: 1px solid var(--line);
+  border-bottom: 0;
   border-radius: 0.75rem 0.75rem 0 0;
+  box-shadow: 0 0.5rem 1.25rem rgb(8 13 28 / 20%);
 }
 
 .routes {
