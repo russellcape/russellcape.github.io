@@ -14,18 +14,16 @@
   background: var(--yellow);
 }
 
-.primary:hover {
-  background: white;
-}
-
 .outline {
   border: 1px solid currentColor;
   color: inherit;
 }
 
+.primary:hover,
 .outline:hover {
-  background: white;
-  color: var(--navy);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 @media (min-width: 640px) {

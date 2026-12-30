@@ -5,7 +5,7 @@ import styles from './Contact.module.css';
 
 export function Contact() {
   return (
-    <Band as="footer" tone="night">
+    <Band as="footer" tone="backdrop">
       <ParticleField />
       <Section id="contact" title="Contact">
         <div>

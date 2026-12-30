@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
 import styles from './ParticleField.module.css';
 
-const COLORS = ['#5b96ff', '#5b96ff', '#5b96ff', '#ff5a6a', '#2ee08a', '#ffcd1f'];
+/** Theme colours from global.css. Blue is repeated so it's the most common. */
+const COLORS = ['--led-blue', '--led-blue', '--led-blue', '--led-red', '--led-green', '--led-yellow'];
 const AREA_PER_PARTICLE = 20_000;
 const MAX_PARTICLES = 80;
 const LINK_DISTANCE = 130;
-const LINK_COLOR = '#5b96ff';
+const LINK_COLOR = '--led-blue';
 const LINK_ALPHA = 0.28;
 
 interface Particle {
@@ -50,11 +51,18 @@ export function ParticleField() {
     let height = 0;
     let particles: Particle[] = [];
     let frame = 0;
+    let palette: Record<string, string> = {};
+
+    // A canvas can't use CSS variables, so look their values up whenever the theme changes.
+    function readPalette() {
+      const theme = getComputedStyle(document.documentElement);
+      palette = Object.fromEntries(COLORS.map((name) => [name, theme.getPropertyValue(name).trim()]));
+    }
 
     function draw() {
       context!.clearRect(0, 0, width, height);
 
-      context!.strokeStyle = LINK_COLOR;
+      context!.strokeStyle = palette[LINK_COLOR];
       particles.forEach((a, i) => {
         for (const b of particles.slice(i + 1)) {
           const distance = Math.hypot(a.x - b.x, a.y - b.y);
@@ -68,7 +76,7 @@ export function ParticleField() {
       });
 
       for (const { x, y, radius, alpha, color } of particles) {
-        context!.fillStyle = color;
+        context!.fillStyle = palette[color];
         // A faint wide dot under a bright small one reads as a glow, and is cheaper than a blur.
         for (const [size, strength] of [[radius * 3.5, 0.15], [radius, 1]]) {
           context!.globalAlpha = alpha * strength;
@@ -101,7 +109,14 @@ export function ParticleField() {
       draw();
     }
 
+    readPalette();
     resize();
+    const themeObserver = new MutationObserver(() => {
+      readPalette();
+      draw();
+    });
+    themeObserver.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
@@ -113,6 +128,7 @@ export function ParticleField() {
     if (!reducedMotion) visibilityObserver.observe(canvas);
 
     return () => {
+      themeObserver.disconnect();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       cancelAnimationFrame(frame);

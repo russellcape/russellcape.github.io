@@ -61,7 +61,7 @@
 }
 
 .link:hover .arrow {
-  color: var(--yellow);
+  color: var(--accent);
   translate: 2px -2px;
 }
 

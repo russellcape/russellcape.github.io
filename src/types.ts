@@ -27,7 +27,7 @@ export interface Fact {
 /** A brand logo that orbits the photo in the hero. */
 export interface TechIcon {
   name: string;
-  color: string;
+  color: { light: string; dark: string };
   /** SVG path data on a 24 by 24 grid. */
   path: string;
 }

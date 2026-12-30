@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(91 150 255 / 32%), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--led-blue) var(--glow-strength), transparent), transparent);
   content: '';
 }
 
@@ -29,7 +29,7 @@
   overflow: hidden;
   border: 2px solid var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 3rem rgb(91 150 255 / 45%);
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--led-blue) calc(var(--glow-strength) * 1.5), transparent);
 }
 
 .centre img {
@@ -40,7 +40,7 @@
 
 .ring {
   position: absolute;
-  border: 1px solid rgb(163 184 255 / 22%);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-radius: 50%;
   rotate: var(--spin);
 }

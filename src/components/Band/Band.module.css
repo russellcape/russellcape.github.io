@@ -6,25 +6,17 @@
   background: var(--tint);
 }
 
-/* Always dark, so it sets its own text colours instead of following the theme. */
-.night {
-  --focus: var(--yellow);
-  --muted: #a7b1cd;
-  --accent: #a3b8ff;
-  --line: #2d3856;
-  --panel: #121a31;
-  --led-blue: #5b96ff;
-  --glow-strength: 30%;
+/* Sits behind the particles at the top and bottom of the page. */
+.backdrop {
   position: relative;
   isolation: isolate;
   overflow: clip;
   border-bottom: 1px solid var(--line);
-  background: var(--night);
-  color: white;
+  background: var(--backdrop);
 }
 
 /* The footer needs its line on the side that meets the page. */
-.night:last-child {
+.backdrop:last-child {
   border-top: 1px solid var(--line);
   border-bottom: 0;
 }

@@ -7,7 +7,7 @@ import styles from './Hero.module.css';
 
 export function Hero() {
   return (
-    <Band tone="night" spacing="none">
+    <Band tone="backdrop" spacing="none">
       <ParticleField />
       <div className={styles.hero}>
         <div>

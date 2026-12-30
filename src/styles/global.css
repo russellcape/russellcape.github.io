@@ -6,22 +6,23 @@
   color-scheme: light;
   --yellow: #ffcd1f;
   --navy: #141b33;
-  --night: #080d1c;
 
-  --paper: #ffffff;
+  --paper: #e8eefd;
   --ink: #141b33;
-  --muted: #4c5672;
-  --line: #cfd6e8;
-  --tint: #e9eefc;
+  --muted: #434d69;
+  --line: #b7c4e8;
+  --tint: #d5e0fb;
+  --backdrop: #cbd8fa;
   --accent: #1d46d8;
   --focus: var(--accent);
 
-  --panel: #ffffff;
+  --panel: #f8faff;
   --led-blue: #1d46d8;
   --led-red: #d92d3f;
   --led-green: #0f9d58;
   --led-yellow: #ffcd1f;
   --glow-strength: 18%;
+  --shimmer: #1d46d8, #0878b8, #6a4be0, #1d46d8;
 
   --font-body: 'Figtree Variable', system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -36,6 +37,7 @@
   --muted: #a7b1cd;
   --line: #2d3856;
   --tint: #18213c;
+  --backdrop: #080d1c;
   --accent: #a3b8ff;
 
   --panel: #121a31;
@@ -43,6 +45,7 @@
   --led-red: #ff5a6a;
   --led-green: #2ee08a;
   --glow-strength: 30%;
+  --shimmer: #5b96ff, #6fd6ff, #a3b8ff, #5b96ff;
 }
 
 *,

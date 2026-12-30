@@ -19,7 +19,7 @@ function Ring({ icons, className }: { icons: TechIcon[]; className: string }) {
           style={{ '--angle': `${(360 / icons.length) * i}deg` } as CSSProperties}
         >
           <div className={styles.upright}>
-            <span className={styles.icon} style={{ color }}>
+            <span className={styles.icon} style={{ color: `light-dark(${color.light}, ${color.dark})` }}>
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d={path} />
               </svg>

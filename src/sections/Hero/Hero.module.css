@@ -27,8 +27,8 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: #2ee08a;
-  box-shadow: 0 0 0.5rem #2ee08a;
+  background: var(--led-green);
+  box-shadow: 0 0 0.5rem var(--led-green);
   content: '';
 }
 
@@ -47,7 +47,7 @@
 /* Only as wide as its text, so the gradient spans the words. */
 .highlight {
   width: fit-content;
-  background: linear-gradient(90deg, #5b96ff, #6fd6ff, #a3b8ff, #5b96ff) 0 0 / 300% 100%;
+  background: linear-gradient(90deg, var(--shimmer)) 0 0 / 300% 100%;
   background-clip: text;
   color: transparent;
 }
