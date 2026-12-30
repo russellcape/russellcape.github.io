@@ -17,6 +17,13 @@ export interface Skill {
   note?: string;
 }
 
+/** A quick fact shown beside the about text. */
+export interface Fact {
+  label: string;
+  value: string;
+  icon: LucideIcon;
+}
+
 export interface Job {
   company: string;
   role: string;
@@ -47,6 +54,7 @@ export interface SiteContent {
   headline: string;
   intro: string;
   about: string[];
+  facts: Fact[];
   experience: Job[];
   skills: Skill[];
   education: Detail[];

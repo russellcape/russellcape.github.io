@@ -1,4 +1,16 @@
-import { Blocks, CodeXml, Container, PanelsTopLeft, Server, TestTube } from 'lucide-react';
+import {
+  Blocks,
+  BookOpen,
+  Briefcase,
+  CodeXml,
+  Container,
+  Languages,
+  MapPin,
+  PanelsTopLeft,
+  Server,
+  TestTube,
+  Waves,
+} from 'lucide-react';
 import type { SiteContent } from '../types';
 
 export const site: SiteContent = {
@@ -7,9 +19,16 @@ export const site: SiteContent = {
   intro:
     'I’m a software developer in Montreal. I mostly write Python and TypeScript, and I’m learning C# on the job.',
   about: [
-    'I’m a software developer at Fleetlane, part of TSD Mobility Solutions. I’ve been working in web development since 2020, when I interned at the Montreal startup iagree AI after completing the Lighthouse Labs web development bootcamp.',
-    'Before that I studied mechanical engineering at Concordia, and founded a door-to-door barbecue cleaning service that I ran for three seasons, looking after clients, finances and a small team.',
-    'I’ve also mentored an introductory HTML and CSS course at Lighthouse Labs. Away from the keyboard I’m a certified rescue diver, and I sail, ski and rock climb.',
+    "I'm a full-stack developer with an interest in software engineering, product development and business. I enjoy working across the stack, understanding the bigger picture behind the software I build and the problems it solves for the people using it.",
+    "At Fleetlane, now part of TSD Mobility Solutions, I've worked on new features, integrations and internal tools, collaborating with customer support and sales to better understand the needs of our users. One of my favourite projects has been our analytics dashboard, where I developed interactive charts and date range controls and wrote the underlying SQL queries for fleet utilization, revenue and rental agreement metrics. I also enjoy building internal tools and seeing firsthand how they improve the day-to-day work of my colleagues.",
+    "My background is a mix of commerce, engineering studies, entrepreneurship and software development. Before becoming a developer, I founded and operated a barbecue cleaning business for several seasons, managing a small team and serving 80–100 recurring clients each summer. I completed my web development training at Lighthouse Labs, where I later returned as a mentor for an introductory HTML and CSS course.",
+  ],
+  facts: [
+    { label: 'Based in', value: 'Montreal, Canada', icon: MapPin },
+    { label: 'Experience', value: '6+ years in web development', icon: Briefcase },
+    { label: 'Speaks', value: 'English and French', icon: Languages },
+    { label: 'Learning', value: 'C# and .NET', icon: BookOpen },
+    { label: 'Off the clock', value: 'Rescue diver, sailor, skier and rock climber', icon: Waves },
   ],
   experience: [
     {
@@ -18,7 +37,7 @@ export const site: SiteContent = {
       dates: 'January 2024 to present',
       detail: 'Cloud software that car dealerships use to manage their loaner fleets, from e-signed agreements and vehicle planning to fuel tracking and payments. TSD acquired Fleetlane in 2025. I work across the stack with Django, SQL, React and TypeScript.',
       highlights: [
-        'Led the build of an analytics dashboard covering fleet utilization and costs, and wrote SQL queries behind it.',
+        'Led the build of an analytics dashboard covering fleet utilization and revenue, and wrote SQL queries behind it.',
         'Worked on core parts of the product: loaner agreements, e-signatures, payments, the fleet planner and admin settings.',
         'Set up user analytics and the related dashboards in Mixpanel.',
         'Helped implement vehicle tracking with telematics devices, and worked on the telematics dashboard and geofencing.',
