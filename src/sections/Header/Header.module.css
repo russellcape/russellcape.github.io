@@ -24,6 +24,7 @@
 }
 
 .nav {
+  flex-wrap: wrap;
   column-gap: 1.25rem;
 }
 
