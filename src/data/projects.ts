@@ -1,9 +1,24 @@
+import bbqCleaning from '../assets/bbq-cleaning.webp';
 import memoryGame from '../assets/memory-game.webp';
 import scheduler from '../assets/scheduler.webp';
 import unlatch from '../assets/unlatch.webp';
 import type { Project } from '../types';
 
 export const projects: Project[] = [
+  {
+    id: 'bbq-cleaning',
+    title: 'Montreal BBQ Cleaning Service',
+    summary:
+      'A booking website for a barbecue cleaning service. Customers send photos and pick an open time, and the owner manages requests from a private admin page.',
+    language: 'TypeScript',
+    tools: ['React', 'Express', 'PostgreSQL', 'Docker'],
+    preview: {
+      kind: 'photo',
+      src: bbqCleaning,
+      alt: 'Montreal BBQ Cleaning Service home page, with buttons to request a cleaning or call',
+    },
+    repo: 'https://github.com/russellcape/bbq-cleaning',
+  },
   {
     id: 'unlatch',
     title: 'Unlatch',
