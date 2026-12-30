@@ -12,6 +12,7 @@ import {
   Waves,
 } from 'lucide-react';
 import type { SiteContent } from '../types';
+import { githubLogo, linkedinLogo } from './contactLogos';
 
 export const site: SiteContent = {
   name: 'Russell Cape',
@@ -107,8 +108,8 @@ export const site: SiteContent = {
   ],
   contactText: 'Want to work together, or have a question? My inbox is open.',
   contact: [
-    { label: 'Email', href: 'mailto:russellcape98@gmail.com' },
-    { label: 'GitHub', href: 'https://github.com/russellcape' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/russell-cape-643526124' },
+    { label: 'Email', value: 'russellcape98@gmail.com', href: 'mailto:russellcape98@gmail.com' },
+    { label: 'GitHub', value: 'russellcape', href: 'https://github.com/russellcape', logo: githubLogo },
+    { label: 'LinkedIn', value: 'Russell Cape', href: 'https://www.linkedin.com/in/russell-cape-643526124', logo: linkedinLogo },
   ],
 };

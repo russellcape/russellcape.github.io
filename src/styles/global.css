@@ -1,10 +1,9 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/figtree';
 
-/* Blue and yellow come from the buttons on the Arduino memory game. */
+/* The LED colours and yellow come from the buttons on the Arduino memory game. */
 :root {
   color-scheme: light;
-  --blue: #1d46d8;
   --yellow: #ffcd1f;
   --navy: #141b33;
   --night: #080d1c;

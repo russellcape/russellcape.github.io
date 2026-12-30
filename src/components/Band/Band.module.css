@@ -6,12 +6,6 @@
   background: var(--tint);
 }
 
-.blue {
-  --focus: var(--yellow);
-  background: var(--blue);
-  color: white;
-}
-
 /* Always dark, so it sets its own text colours instead of following the theme. */
 .night {
   --focus: var(--yellow);
@@ -19,12 +13,20 @@
   --accent: #a3b8ff;
   --line: #2d3856;
   --panel: #121a31;
+  --led-blue: #5b96ff;
+  --glow-strength: 30%;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   border-bottom: 1px solid var(--line);
   background: var(--night);
   color: white;
+}
+
+/* The footer needs its line on the side that meets the page. */
+.night:last-child {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
 }
 
 .inner {

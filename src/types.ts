@@ -57,6 +57,14 @@ export interface Project {
   demo?: string;
 }
 
+export interface ContactLink {
+  label: string;
+  value: string;
+  href: string;
+  /** SVG path data on a 24 by 24 grid. Links without a logo show an envelope. */
+  logo?: string;
+}
+
 export interface SiteContent {
   name: string;
   /** Each line starts on its own row. The highlight comes last, in colour. */
@@ -73,5 +81,5 @@ export interface SiteContent {
   education: Detail[];
   certifications: Detail[];
   contactText: string;
-  contact: { label: string; href: string }[];
+  contact: ContactLink[];
 }

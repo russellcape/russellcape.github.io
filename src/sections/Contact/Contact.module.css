@@ -1,16 +1,85 @@
 .text {
   max-width: 48ch;
+  color: var(--muted);
   font-size: 1.25rem;
   line-height: 1.625;
 }
 
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  gap: 1rem;
   margin-top: 2rem;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: inherit;
+  text-decoration: none;
+}
+
+/* The card clips anything outside it, so the focus ring goes inside. */
+.link:focus-visible {
+  outline-offset: -4px;
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+}
+
+.label,
+.value {
+  display: block;
+}
+
+.label {
+  color: var(--muted);
+}
+
+.value {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
+  transition: color 200ms, translate 200ms;
+}
+
+.link:hover .arrow {
+  color: var(--yellow);
+  translate: 2px -2px;
 }
 
 .copyright {
   margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
 }
