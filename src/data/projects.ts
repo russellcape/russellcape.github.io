@@ -7,7 +7,7 @@ import type { Project } from '../types';
 export const projects: Project[] = [
   {
     id: 'bbq-cleaning',
-    title: 'Montreal BBQ Cleaning Service',
+    title: 'BBQ Cleaning Service',
     summary:
       'A booking website for a barbecue cleaning service. Customers send photos and pick an open time, and the owner manages requests from a private admin page.',
     language: 'TypeScript',
@@ -15,7 +15,7 @@ export const projects: Project[] = [
     preview: {
       kind: 'photo',
       src: bbqCleaning,
-      alt: 'Montreal BBQ Cleaning Service home page, with buttons to request a cleaning or call',
+      alt: 'BBQ Cleaning Service home page, with buttons to request a cleaning or call',
     },
     repo: 'https://github.com/russellcape/bbq-cleaning',
   },
