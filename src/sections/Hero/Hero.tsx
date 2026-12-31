@@ -24,6 +24,7 @@ export function Hero() {
           <div className={styles.actions}>
             <ButtonLink href="#projects">See my projects</ButtonLink>
             <ButtonLink href="#contact" variant="outline">Contact me</ButtonLink>
+            <ButtonLink href="/Russell_Cape_Resume.pdf" variant="outline" target="_blank" rel="noopener">Résumé (PDF)</ButtonLink>
           </div>
         </div>
         <Orbit inner={innerIcons} outer={outerIcons}>
