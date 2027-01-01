@@ -65,8 +65,8 @@ export const site: SiteContent = {
     {
       name: 'Languages',
       icon: CodeXml,
-      tools: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Ruby', 'C++'],
-      note: 'Learning C# and .NET on the job',
+      tools: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C#', '.NET', 'Ruby', 'C++'],
+      // note: 'Learning C# and .NET on the job',
     },
     {
       name: 'Front end',
