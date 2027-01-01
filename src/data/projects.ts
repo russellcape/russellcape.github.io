@@ -1,5 +1,6 @@
 import bbqCleaning from '../assets/bbq-cleaning.webp';
 import memoryGame from '../assets/memory-game.webp';
+import relay from '../assets/relay.webp';
 import scheduler from '../assets/scheduler.webp';
 import unlatch from '../assets/unlatch.webp';
 import type { Project } from '../types';
@@ -18,6 +19,20 @@ export const projects: Project[] = [
       alt: 'BBQ Cleaning Service home page, with buttons to request a cleaning or call',
     },
     repo: 'https://github.com/russellcape/bbq-cleaning',
+  },
+  {
+    id: 'relay',
+    title: 'Relay',
+    summary:
+      'A REST API client that runs on your own computer, for building, sending and saving HTTP requests. Includes collections, environments, request history and cURL import.',
+    language: 'TypeScript',
+    tools: ['React', 'ASP.NET Core', 'PostgreSQL', 'Docker'],
+    preview: {
+      kind: 'photo',
+      src: relay,
+      alt: 'Relay showing a saved request, its query parameters and the JSON response',
+    },
+    repo: 'https://github.com/russellcape/relay',
   },
   {
     id: 'unlatch',
