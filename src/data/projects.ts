@@ -1,4 +1,5 @@
 import bbqCleaning from '../assets/bbq-cleaning.webp';
+import pulse from '../assets/pulse.webp';
 import relay from '../assets/relay.webp';
 import unlatch from '../assets/unlatch.webp';
 import type { Project } from '../types';
@@ -17,6 +18,21 @@ export const projects: Project[] = [
       alt: 'BBQ Cleaning Service home page, with buttons to request a cleaning or call',
     },
     repo: 'https://github.com/russellcape/bbq-cleaning',
+  },
+  {
+    id: 'pulse',
+    title: 'Pulse',
+    summary:
+      'A monitoring app that checks websites and APIs every few minutes, records response times and uptime, and sends an email when one goes down or recovers.',
+    language: 'Python',
+    tools: ['Django', 'Celery', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
+    preview: {
+      kind: 'photo',
+      src: pulse,
+      alt: 'Pulse overview page, with uptime statistics, a response time chart and a list of monitors',
+    },
+    repo: 'https://github.com/russellcape/pulse',
+    demo: 'https://russellcape.github.io/pulse/',
   },
   {
     id: 'relay',
