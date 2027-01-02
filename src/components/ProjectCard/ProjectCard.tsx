@@ -22,7 +22,7 @@ function Preview({ preview, title }: { preview: ProjectPreview; title: string })
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { title, summary, language, tools, preview, repo, demo } = project;
+  const { title, summary, languages, tools, preview, repo, demo } = project;
 
   return (
     <article className={styles.project}>
@@ -30,7 +30,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className={styles.info}>
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.summary}>{summary}</p>
-        <TagList tags={[language, ...tools]} />
+        <TagList tags={[...languages, ...tools]} />
         <div className={styles.links}>
           {repo && <TextLink href={repo} aria-label={`Source code for ${title}`}>Source code</TextLink>}
           {demo && <TextLink href={demo} aria-label={`Live site for ${title}`}>Live site</TextLink>}

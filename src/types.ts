@@ -54,7 +54,8 @@ export interface Project {
   id: string;
   title: string;
   summary: string;
-  language: string;
+  /** Every main language in the project. Each one is an option in the projects filter. */
+  languages: string[];
   tools: string[];
   preview: ProjectPreview;
   repo?: string;
