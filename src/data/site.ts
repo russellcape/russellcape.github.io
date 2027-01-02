@@ -1,10 +1,10 @@
 import {
   Blocks,
-  BookOpen,
   CodeXml,
   Compass,
   Container,
   Languages,
+  Layers,
   MapPin,
   PanelsTopLeft,
   Server,
@@ -30,7 +30,7 @@ export const site: SiteContent = {
     { label: 'Based in', value: 'Montreal, Canada', icon: MapPin },
     { label: 'Professional interests', value: 'Software engineering and product strategy', icon: Compass },
     { label: 'Speaks', value: 'English and French', icon: Languages },
-    { label: 'Learning', value: 'C# and .NET', icon: BookOpen },
+    { label: 'Main stack', value: 'Django, React and TypeScript', icon: Layers },
     { label: 'Off the clock', value: 'Rescue diver, sailor, skier and rock climber', icon: Waves },
   ],
   experience: [
