@@ -33,6 +33,17 @@
   transition: border-color 200ms;
 }
 
+/* One width and height for all. The whole picture shows when opened. */
+.image {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.phone .image {
+  aspect-ratio: 375 / 811;
+}
+
 .open:hover .image {
   border-color: var(--accent);
 }

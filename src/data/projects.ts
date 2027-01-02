@@ -72,8 +72,8 @@ export const projects: Project[] = [
       {
         src: bbqServices,
         width: 1280,
-        height: 840,
-        alt: 'List of what a cleaning covers, such as grates, burners and heat plates, and other services',
+        height: 1044,
+        alt: 'Grid of what a cleaning covers, such as grates, burners and heat plates, and other services',
         caption: 'What a cleaning covers',
       },
       {
