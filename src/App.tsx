@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
-import { Band, Columns, DetailList, Section, SkillGrid, Timeline } from './components';
-import { site } from './data/site';
-import { About } from './sections/About/About';
+import { projects } from './data/projects';
+import { HomePage } from './pages/HomePage/HomePage';
+import { ProjectPage } from './pages/ProjectPage/ProjectPage';
+import { projectPath } from './projectPath';
 import { Contact } from './sections/Contact/Contact';
 import { Header } from './sections/Header/Header';
-import { Hero } from './sections/Hero/Hero';
-import { Projects } from './sections/Projects/Projects';
+
+// Links between pages load a new page, so the address never changes while the app runs.
+const path = window.location.pathname.replace(/\/?$/, '/');
+const project = projects.find(({ id }) => projectPath(id) === path);
 
 export function App() {
   // React renders after the browser looks for the #section in the URL, so scroll to it here.
@@ -18,35 +21,7 @@ export function App() {
     <>
       <a href="#main" className="skip-link">Skip to content</a>
       <Header />
-      <Hero />
-      <main id="main">
-        <Band>
-          <Projects />
-        </Band>
-        <Band tone="tint">
-          <About />
-        </Band>
-        <Band tone="tint" flushTop>
-          <Section id="skills" title="Skills">
-            <SkillGrid skills={site.skills} />
-          </Section>
-        </Band>
-        <Band>
-          <Section id="experience" title="Experience">
-            <Timeline jobs={site.experience} />
-          </Section>
-        </Band>
-        <Band flushTop>
-          <Columns>
-            <Section id="education" title="Education">
-              <DetailList items={site.education} />
-            </Section>
-            <Section id="certifications" title="Certifications">
-              <DetailList items={site.certifications} />
-            </Section>
-          </Columns>
-        </Band>
-      </main>
+      {project ? <ProjectPage project={project} /> : <HomePage />}
       <Contact />
     </>
   );

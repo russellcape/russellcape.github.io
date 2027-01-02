@@ -9,7 +9,9 @@ interface Fiber {
   sibling: Fiber | null;
 }
 
-const SECTIONS = ['Header', 'Hero', 'Projects', 'About', 'Contact'];
+const SECTIONS = ['Header', 'Hero', 'Projects', 'ProjectIntro', 'About', 'Contact'];
+// These cover the whole page, so a label would only add clutter.
+const SKIPPED = ['App', 'HomePage', 'ProjectPage'];
 const SECTION_COLOR = '#b3005e';
 const COMPONENT_COLOR = '#0a6b3d';
 
@@ -46,7 +48,7 @@ function draw() {
 
   function visit(fiber: Fiber) {
     const name = typeof fiber.type === 'function' ? fiber.type.name : '';
-    if (name && name !== 'App') label(name, elementsOf(fiber));
+    if (name && !SKIPPED.includes(name)) label(name, elementsOf(fiber));
     children(fiber).forEach(visit);
   }
 

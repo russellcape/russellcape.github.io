@@ -8,6 +8,7 @@ export { FilterChips } from './FilterChips/FilterChips';
 export { Orbit } from './Orbit/Orbit';
 export { ParticleField } from './ParticleField/ParticleField';
 export { ProjectCard } from './ProjectCard/ProjectCard';
+export { ScreenshotList } from './ScreenshotList/ScreenshotList';
 export { Section } from './Section/Section';
 export { SkillGrid } from './SkillGrid/SkillGrid';
 export { TagList } from './TagList/TagList';

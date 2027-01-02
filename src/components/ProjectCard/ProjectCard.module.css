@@ -1,4 +1,5 @@
 .project {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -70,9 +71,23 @@
 /* Pushed to the bottom so links line up across a row of cards. */
 .links {
   display: flex;
+  flex-wrap: wrap;
   margin-top: auto;
   padding-top: 0.25rem;
-  gap: 1.5rem;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Stretches the details link over the card, so clicking anywhere opens the page. */
+.details a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+/* Keeps the other links above it. */
+.links > a {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 640px) {

@@ -1,0 +1,84 @@
+.intro {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 2rem 3.5rem;
+}
+
+/* Lets the columns shrink below the width of their content on small phones. */
+.intro > * {
+  min-width: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.summary {
+  max-width: 52ch;
+  margin-block: 1rem 1.5rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.image {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 1.25rem rgb(8 13 28 / 20%);
+}
+
+.photo {
+  width: 100%;
+}
+
+.phone {
+  width: 16rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    padding-block: 3rem 5rem;
+  }
+}

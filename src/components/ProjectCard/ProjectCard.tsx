@@ -1,3 +1,4 @@
+import { projectPath } from '../../projectPath';
 import type { Project, ProjectPreview } from '../../types';
 import { TagList } from '../TagList/TagList';
 import { TextLink } from '../TextLink/TextLink';
@@ -22,7 +23,7 @@ function Preview({ preview, title }: { preview: ProjectPreview; title: string })
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { title, summary, languages, tools, preview, repo, demo } = project;
+  const { id, title, summary, languages, tools, preview, repo, demo } = project;
 
   return (
     <article className={styles.project}>
@@ -32,6 +33,9 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className={styles.summary}>{summary}</p>
         <TagList tags={[...languages, ...tools]} />
         <div className={styles.links}>
+          <span className={styles.details}>
+            <TextLink href={projectPath(id)} aria-label={`Details about ${title}`}>Details</TextLink>
+          </span>
           {repo && <TextLink href={repo} aria-label={`Source code for ${title}`}>Source code</TextLink>}
           {demo && <TextLink href={demo} aria-label={`Live site for ${title}`}>Live site</TextLink>}
         </div>

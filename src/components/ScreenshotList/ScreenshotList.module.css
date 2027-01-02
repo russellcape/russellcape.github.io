@@ -1,0 +1,30 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem 2rem;
+}
+
+.wide {
+  width: 100%;
+  max-width: 60rem;
+}
+
+.phone {
+  width: 18rem;
+}
+
+.figure {
+  margin: 0;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.caption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}

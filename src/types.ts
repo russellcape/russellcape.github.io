@@ -50,6 +50,15 @@ export type ProjectPreview =
   | { kind: 'phone'; src: string; alt: string }
   | { kind: 'routes'; routes: string[] };
 
+export interface Screenshot {
+  src: string;
+  /** The size of the image file, so the page doesn't jump while it loads. */
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -60,6 +69,12 @@ export interface Project {
   preview: ProjectPreview;
   repo?: string;
   demo?: string;
+  /** Everything below is only shown on the project's own page. */
+  overview: string[];
+  features: string[];
+  /** How the interesting parts work, and why. */
+  decisions: Detail[];
+  screenshots: Screenshot[];
 }
 
 export interface ContactLink {
