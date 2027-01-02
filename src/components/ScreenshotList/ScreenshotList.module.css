@@ -4,6 +4,11 @@
   gap: 3rem 2rem;
 }
 
+/* Phone screenshots don't fill the row. */
+.list:has(.phone) {
+  justify-content: center;
+}
+
 .wide {
   width: 100%;
 }
@@ -98,6 +103,14 @@
 
 .close:focus-visible {
   outline-color: var(--yellow);
+}
+
+@media (min-width: 640px) {
+  /* Only phone screenshots: one row, spread from edge to edge of the page content. */
+  .list:not(:has(.wide)) {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
 }
 
 @media (min-width: 768px) {
