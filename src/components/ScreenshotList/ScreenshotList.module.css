@@ -64,15 +64,19 @@
   max-width: none;
   height: 100%;
   max-height: none;
-  padding: 4rem 1rem;
+  padding: 0.5rem 1rem;
   border: 0;
   background: rgb(8 13 28 / 90%);
   cursor: zoom-out;
 }
 
 .viewer[open] {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
 }
 
 /* Stops the page from scrolling behind it. */
@@ -80,42 +84,44 @@
   overflow: hidden;
 }
 
+/* As tall as the window, less a row for the buttons above and below. */
+.picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(100dvh - 8rem);
+}
+
 .enlarged {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: calc(100dvh - 8rem);
+  max-height: 100%;
   border-radius: 0.5rem;
 }
 
 .close,
 .arrow {
-  position: absolute;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 3rem;
   height: 3rem;
+  padding: 0;
   border-radius: 50%;
   background: white;
   color: var(--navy);
 }
 
+/* The margin fills the rest of the row, so the picture starts on the next one. */
 .close {
-  top: 0.5rem;
-  right: 1rem;
+  margin-left: calc(100% - 3rem);
 }
 
 /* Below the picture on phones, where there's no room beside it. */
 .arrow {
-  bottom: 0.5rem;
-}
-
-.previous {
-  left: 1rem;
-}
-
-.next {
-  right: 1rem;
+  order: 1;
 }
 
 .close:focus-visible,
@@ -124,15 +130,14 @@
 }
 
 @media (min-width: 640px) {
-  /* Leaves room for the arrows on both sides of the picture. */
-  .viewer {
-    padding-inline: 5rem;
+  /* One on each side of the picture. */
+  .arrow {
+    order: 0;
   }
 
-  .arrow {
-    top: 0;
-    bottom: 0;
-    margin-block: auto;
+  .picture {
+    flex: 1;
+    min-width: 0;
   }
 
   /* Only phone screenshots: one row, spread from edge to edge of the page content. */

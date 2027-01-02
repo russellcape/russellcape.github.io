@@ -38,7 +38,7 @@ export function Orbit({ children, inner, outer }: OrbitProps) {
   return (
     <div className={styles.orbit}>
       <div className={styles.centre}>{children}</div>
-      <div aria-hidden="true">
+      <div className={styles.rings} aria-hidden="true">
         <Ring icons={inner} className={styles.inner} />
         <Ring icons={outer} className={styles.outer} />
       </div>

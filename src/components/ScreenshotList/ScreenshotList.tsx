@@ -69,34 +69,36 @@ export function ScreenshotList({ screenshots }: { screenshots: Screenshot[] }) {
           <X aria-hidden="true" />
         </button>
         {screenshots.length > 1 && (
-          <>
-            <button
-              type="button"
-              className={`${styles.arrow} ${styles.previous}`}
-              aria-label="Previous screenshot"
-              onClick={(event) => handleArrowClick(event, -1)}
-            >
-              <ChevronLeft aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={`${styles.arrow} ${styles.next}`}
-              aria-label="Next screenshot"
-              onClick={(event) => handleArrowClick(event, 1)}
-            >
-              <ChevronRight aria-hidden="true" />
-            </button>
-          </>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label="Previous screenshot"
+            onClick={(event) => handleArrowClick(event, -1)}
+          >
+            <ChevronLeft aria-hidden="true" />
+          </button>
         )}
-        {/* The key stops the last picture from showing, stretched, while the next one loads. */}
-        <img
-          key={opened.src}
-          src={opened.src}
-          width={opened.width}
-          height={opened.height}
-          alt={opened.alt}
-          className={styles.enlarged}
-        />
+        <div className={styles.picture}>
+          {/* The key stops the last picture from showing, stretched, while the next one loads. */}
+          <img
+            key={opened.src}
+            src={opened.src}
+            width={opened.width}
+            height={opened.height}
+            alt={opened.alt}
+            className={styles.enlarged}
+          />
+        </div>
+        {screenshots.length > 1 && (
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label="Next screenshot"
+            onClick={(event) => handleArrowClick(event, 1)}
+          >
+            <ChevronRight aria-hidden="true" />
+          </button>
+        )}
       </dialog>
     </>
   );
