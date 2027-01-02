@@ -58,7 +58,7 @@
   color: var(--muted);
 }
 
-/* Covers the whole window, so a click anywhere closes it. */
+/* Covers the whole window, so a click anywhere but the arrows closes it. */
 .viewer {
   width: 100%;
   max-width: none;
@@ -88,10 +88,9 @@
   border-radius: 0.5rem;
 }
 
-.close {
+.close,
+.arrow {
   position: absolute;
-  top: 0.5rem;
-  right: 1rem;
   display: grid;
   place-items: center;
   width: 3rem;
@@ -101,11 +100,41 @@
   color: var(--navy);
 }
 
-.close:focus-visible {
+.close {
+  top: 0.5rem;
+  right: 1rem;
+}
+
+/* Below the picture on phones, where there's no room beside it. */
+.arrow {
+  bottom: 0.5rem;
+}
+
+.previous {
+  left: 1rem;
+}
+
+.next {
+  right: 1rem;
+}
+
+.close:focus-visible,
+.arrow:focus-visible {
   outline-color: var(--yellow);
 }
 
 @media (min-width: 640px) {
+  /* Leaves room for the arrows on both sides of the picture. */
+  .viewer {
+    padding-inline: 5rem;
+  }
+
+  .arrow {
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+  }
+
   /* Only phone screenshots: one row, spread from edge to edge of the page content. */
   .list:not(:has(.wide)) {
     flex-wrap: nowrap;
