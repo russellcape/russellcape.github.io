@@ -1,5 +1,6 @@
 import bbqAdmin from '../assets/bbq-cleaning-admin.webp';
 import bbqCalendar from '../assets/bbq-cleaning-calendar.webp';
+import bbqContact from '../assets/bbq-cleaning-contact.webp';
 import bbqRequest from '../assets/bbq-cleaning-request.webp';
 import bbqServices from '../assets/bbq-cleaning-services.webp';
 import bbqVisitors from '../assets/bbq-cleaning-visitors.webp';
@@ -44,6 +45,7 @@ export const projects: Project[] = [
       'A calendar that only shows two-hour arrival windows that are really open',
       'Emails when a request is received, confirmed, declined, cancelled or changed',
       'An admin page to confirm, decline or cancel bookings, adjust the length of a job and block days off',
+      'A searchable contact list, with each customer’s address on a map, their requests and their photos',
       'Visitor statistics, including how many people go on to send a request',
     ],
     decisions: [
@@ -65,7 +67,7 @@ export const projects: Project[] = [
       {
         name: 'Private by design',
         detail:
-          'Photos are re-encoded to remove hidden details such as GPS location, and only the signed-in owner can open them. Visits are counted without cookies, IP addresses or outside services.',
+          'Photos are re-encoded to remove hidden details such as GPS location, and only the signed-in owner can open them. A customer’s address goes to Google Maps only when the owner opens that contact. Visits are counted without cookies, IP addresses or outside services.',
       },
     ],
     screenshots: [
@@ -96,6 +98,13 @@ export const projects: Project[] = [
         height: 1036,
         alt: 'Admin page with a customer’s request, two photos, and buttons to confirm or decline',
         caption: 'Reviewing a request, with sample data',
+      },
+      {
+        src: bbqContact,
+        width: 1280,
+        height: 1240,
+        alt: 'Contact page with a customer’s details, their address on a map, and their request with two photos',
+        caption: 'A contact and their address on a map, with sample data',
       },
       {
         src: bbqVisitors,
