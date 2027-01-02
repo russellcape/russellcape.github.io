@@ -52,13 +52,24 @@ export const site: SiteContent = {
       company: 'Matchbox Virtual Media',
       role: 'Software Developer',
       dates: 'December 2020 to January 2024',
-      detail: 'An online event platform where speakers and attendees chat live alongside prerecorded sessions. I handled API integrations with tools like Mux and Typeform, built a permission system for administrators, and managed the CRM.',
+      detail: 'A virtual conference platform, used by clients such as professional and trade associations. Each event could be set up differently: booths running at the same time, where speakers talked with their visitors in two-way group chats, or scheduled sessions that everyone watched together. I worked across the stack, and by the end I was the only developer.',
+      highlights: [
+        'Took over responsibility for the whole system as the sole developer: the front end, the back end and the AWS setup.',
+        'Built CSV import automation that helped clients fill the database with their event information during setup.',
+        'Replaced the Vimeo integration with Mux for more interactive video, more reliable live events and more useful event analytics.',
+        'Worked with other integrations, including Typeform, Twilio and Sendmail.',
+        'Built a permission system for administrators, and managed the CRM.',
+      ],
     },
     {
       company: 'iagree AI',
       role: 'Full Stack Web Development Intern',
       dates: 'September to December 2020',
-      detail: 'A startup whose browser extension uses AI to summarise the key points of terms and conditions before you sign up.',
+      detail: 'A startup whose browser extension uses AI to summarise the key points of terms and conditions before you sign up, and to point out anything questionable. This was my first developer job after bootcamp.',
+      highlights: [
+        'Built a web scraper that takes the URL of a website and finds its terms and conditions.',
+        'Extended it to detect third-party websites and collect their terms and conditions too.',
+      ],
     },
   ],
   skills: [
