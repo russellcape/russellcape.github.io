@@ -1,10 +1,19 @@
 import bbqAdmin from '../assets/bbq-cleaning-admin.webp';
 import bbqCalendar from '../assets/bbq-cleaning-calendar.webp';
+import bbqRequest from '../assets/bbq-cleaning-request.webp';
+import bbqServices from '../assets/bbq-cleaning-services.webp';
+import bbqVisitors from '../assets/bbq-cleaning-visitors.webp';
 import bbqCleaning from '../assets/bbq-cleaning.webp';
 import pulseIncidents from '../assets/pulse-incidents.webp';
 import pulseMonitor from '../assets/pulse-monitor.webp';
+import pulseMonitors from '../assets/pulse-monitors.webp';
+import pulseNewMonitor from '../assets/pulse-new-monitor.webp';
+import pulseOutage from '../assets/pulse-outage.webp';
 import pulse from '../assets/pulse.webp';
+import relayAuth from '../assets/relay-auth.webp';
+import relayCurl from '../assets/relay-curl.webp';
 import relayDark from '../assets/relay-dark.webp';
+import relayEnvironment from '../assets/relay-environment.webp';
 import relay from '../assets/relay.webp';
 import unlatchGarage from '../assets/unlatch-garage.webp';
 import unlatchProject from '../assets/unlatch-project.webp';
@@ -61,6 +70,20 @@ export const projects: Project[] = [
     ],
     screenshots: [
       {
+        src: bbqServices,
+        width: 1280,
+        height: 840,
+        alt: 'List of what a cleaning covers, such as grates, burners and heat plates, and other services',
+        caption: 'What a cleaning covers',
+      },
+      {
+        src: bbqRequest,
+        width: 1280,
+        height: 840,
+        alt: 'Request form with the customer’s details, service, barbecue size and condition filled in',
+        caption: 'Requesting a cleaning',
+      },
+      {
         src: bbqCalendar,
         width: 1280,
         height: 840,
@@ -73,6 +96,13 @@ export const projects: Project[] = [
         height: 1036,
         alt: 'Admin page with a customer’s request, two photos, and buttons to confirm or decline',
         caption: 'Reviewing a request, with sample data',
+      },
+      {
+        src: bbqVisitors,
+        width: 1280,
+        height: 1000,
+        alt: 'Visitors page, with visits per day, how far visitors get and where they come from',
+        caption: 'Visitor statistics, with sample data',
       },
     ],
   },
@@ -125,11 +155,32 @@ export const projects: Project[] = [
     ],
     screenshots: [
       {
+        src: pulseMonitors,
+        width: 1280,
+        height: 931,
+        alt: 'List of seven monitors, with their address, check interval and status',
+        caption: 'All monitors and their status',
+      },
+      {
+        src: pulseNewMonitor,
+        width: 1280,
+        height: 966,
+        alt: 'Form for a new monitor, with its address, check interval, failed checks before down and timeout',
+        caption: 'Adding a monitor',
+      },
+      {
         src: pulseMonitor,
         width: 1280,
         height: 1254,
         alt: 'A monitor’s page, with its uptime, response time chart, uptime history and recent incidents',
         caption: 'One monitor over 7 days',
+      },
+      {
+        src: pulseOutage,
+        width: 1280,
+        height: 1257,
+        alt: 'A monitor that is down, with failed checks at the end of its uptime history and an ongoing incident',
+        caption: 'A monitor during an outage',
       },
       {
         src: pulseIncidents,
@@ -194,6 +245,27 @@ export const projects: Project[] = [
         height: 800,
         alt: 'Relay in its dark theme, with a POST request, its JSON body and a 201 Created response',
         caption: 'Creating a user, in the dark theme',
+      },
+      {
+        src: relayAuth,
+        width: 1280,
+        height: 800,
+        alt: 'A request with a bearer token taken from a variable, and the headers of its response',
+        caption: 'Bearer token auth and response headers',
+      },
+      {
+        src: relayEnvironment,
+        width: 1280,
+        height: 800,
+        alt: 'Dialog to edit the Local environment, with three variables',
+        caption: 'Editing an environment',
+      },
+      {
+        src: relayCurl,
+        width: 1280,
+        height: 800,
+        alt: 'Dialog with a pasted curl command, and the request Relay read from it',
+        caption: 'Importing a cURL command',
       },
     ],
   },

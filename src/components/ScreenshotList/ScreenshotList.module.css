@@ -6,7 +6,6 @@
 
 .wide {
   width: 100%;
-  max-width: 60rem;
 }
 
 .phone {
@@ -17,14 +16,82 @@
   margin: 0;
 }
 
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: zoom-in;
+}
+
 .image {
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  transition: border-color 200ms;
+}
+
+.open:hover .image {
+  border-color: var(--accent);
 }
 
 .caption {
   margin-top: 0.75rem;
   color: var(--muted);
+}
+
+/* Covers the whole window, so a click anywhere closes it. */
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 4rem 1rem;
+  border: 0;
+  background: rgb(8 13 28 / 90%);
+  cursor: zoom-out;
+}
+
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+/* Stops the page from scrolling behind it. */
+:root:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.enlarged {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 8rem);
+  border-radius: 0.5rem;
+}
+
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: white;
+  color: var(--navy);
+}
+
+.close:focus-visible {
+  outline-color: var(--yellow);
+}
+
+@media (min-width: 768px) {
+  /* Two in a row, less half of the gap each. */
+  .wide {
+    width: calc(50% - 1rem);
+  }
 }
