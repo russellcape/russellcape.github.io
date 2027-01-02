@@ -11,7 +11,7 @@ export const projects: Project[] = [
     summary:
       'A booking website for a barbecue cleaning service. Customers send photos and pick an open time, and the owner manages requests from a private admin page.',
     language: 'TypeScript',
-    tools: ['React', 'Express', 'PostgreSQL', 'Docker'],
+    tools: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Drizzle', 'Docker'],
     preview: {
       kind: 'photo',
       src: bbqCleaning,
@@ -25,7 +25,7 @@ export const projects: Project[] = [
     summary:
       'A monitoring app that checks websites and APIs every few minutes, records response times and uptime, and sends an email when one goes down or recovers.',
     language: 'Python',
-    tools: ['Django', 'Celery', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
+    tools: ['TypeScript', 'Django', 'Django REST Framework', 'Celery', 'React', 'PostgreSQL', 'Redis', 'Docker', 'GitHub Actions'],
     preview: {
       kind: 'photo',
       src: pulse,
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     summary:
       'A REST API client that runs on your own computer, for building, sending and saving HTTP requests. Includes collections, environments, request history and cURL import.',
     language: 'TypeScript',
-    tools: ['React', 'ASP.NET Core', 'PostgreSQL', 'Docker'],
+    tools: ['C#', 'React', 'ASP.NET Core', 'Entity Framework Core', 'PostgreSQL', 'Docker', 'GitHub Actions'],
     preview: {
       kind: 'photo',
       src: relay,
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     summary:
       'A mobile-first app for keeping track of vehicle maintenance, with instructions, parts lists and repair logs for each vehicle. Built with Slav Lalev and Lucas Betancourt.',
     language: 'JavaScript',
-    tools: ['React', 'Express', 'PostgreSQL'],
+    tools: ['React', 'Bootstrap', 'Node.js', 'Express', 'PostgreSQL'],
     preview: {
       kind: 'phone',
       src: unlatch,
